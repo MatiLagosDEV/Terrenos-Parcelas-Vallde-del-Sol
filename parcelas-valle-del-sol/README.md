@@ -6,7 +6,7 @@ Funciona de dos maneras **con el mismo código**:
 
 | Modo | Cuándo | Dónde se guardan los datos |
 |---|---|---|
-| **Demo** | Por defecto (credenciales de ejemplo en `js/config.js`) | En el navegador (localStorage) |
+| **Demo** | Copia `js/config.example.js` como `js/config.js` y conserva `TU-PROYECTO` | En el navegador (localStorage) |
 | **Real** | Al pegar tus credenciales de Supabase | En tu base de datos Supabase |
 
 ## Estructura
@@ -18,7 +18,9 @@ contacto.html     Formulario de contacto
 login.html        Acceso al panel (Supabase Auth)
 admin.html        Panel: terrenos, consultas y configuración
 css/style.css     Estilos (azul marino y dorado del logo)
-js/config.js      ÚNICO archivo con credenciales (hoy, de ejemplo)
+js/config.js      Configuración local (ignorada por Git)
+js/config.example.js Plantilla segura para crear config.js
+js/vendor/        Cliente Supabase local y su licencia MIT
 js/datos.js       Capa de datos: demo y Supabase con los mismos métodos
 js/layout.js      Encabezado, pie, botón de WhatsApp y textos editables
 js/ui-terrenos.js Tarjetas y ventana de detalle (galería, datos, consulta)
@@ -29,6 +31,9 @@ img/              Logo y favicon
 ```
 
 ## 1. Verlo en tu computador (modo demo)
+
+Después de clonar el repositorio, copia `js/config.example.js` como `js/config.js`.
+Ese archivo local está en `.gitignore` y no se sube a GitHub.
 
 ```bash
 python3 -m http.server 8000
@@ -59,7 +64,7 @@ Para borrar los datos de prueba: F12 → Application → Local Storage → borra
 
    Estar logueado y tener permisos son cosas distintas: el permiso lo da la tabla `admins`.
 
-**Paso 4 — Credenciales.** Settings → API. Copia *Project URL* y *anon public key* en `js/config.js`, reemplazando los valores de ejemplo. El sitio pasa solo a modo real. Nunca pongas la clave `service_role` en el sitio.
+**Paso 4 — Credenciales.** Settings → API. Copia *Project URL* y la clave *publishable* (o *anon public*) en tu `js/config.js` local. El sitio pasa solo a modo real. Nunca pongas una clave *secret* o `service_role` en el sitio. Como es una web estática, la URL y la clave pública se envían al navegador; la seguridad depende de las políticas RLS.
 
 ## 3. Uso del panel
 

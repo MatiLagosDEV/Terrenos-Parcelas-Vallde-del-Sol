@@ -22,10 +22,18 @@ const { prepararImportacion, numero } = require('./js/importar.js');
 (async () => {
   assert.strictEqual(Datos.modo, 'demo');
 
-  // config.js debe seguir decidiendo el modo por la URL de ejemplo.
-  const config = fs.readFileSync(__dirname + '/js/config.js', 'utf8');
-  assert.match(config, /TU-PROYECTO\.supabase\.co/, 'config.js debe traer credenciales de ejemplo');
+  // La plantilla debe tener URL y clave pública, nunca una clave secreta.
+  const config = fs.readFileSync(__dirname + '/js/config.example.js', 'utf8');
+  assert.match(config, /const SUPABASE_URL\s*=\s*'https:\/\/[^']+\.supabase\.co'/, 'config.js debe tener la URL de Supabase');
+  assert.match(config, /const SUPABASE_ANON\s*=\s*'[^']+'/, 'config.js debe tener una clave pública');
+  assert.doesNotMatch(config, /sb_secret_/i, 'no se debe incluir una clave secreta en config.js');
   assert.match(config, /MODO_DEMO\s*=\s*SUPABASE_URL\.includes\('TU-PROYECTO'\)/);
+
+  for (const pagina of ['index.html', 'admin.html', 'contacto.html', 'login.html', 'terrenos.html']) {
+    const html = fs.readFileSync(__dirname + '/' + pagina, 'utf8');
+    assert.match(html, /src="js\/vendor\/supabase\.js"/, `${pagina} debe cargar Supabase desde el sitio`);
+    assert.doesNotMatch(html, /cdn\.jsdelivr\.net\/npm\/@supabase\/supabase-js/, `${pagina} no debe cargar Supabase desde jsDelivr`);
+  }
 
   // Terrenos
   const lista = await Datos.terrenos();
