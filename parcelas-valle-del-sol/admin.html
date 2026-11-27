@@ -62,30 +62,55 @@
 </main>
 
 <div class="overlay oculto" id="overlayForm">
-  <div class="modal">
-    <h2 id="formTitulo">Nuevo terreno</h2>
+  <div class="modal modal-terreno" role="dialog" aria-modal="true" aria-labelledby="formTitulo">
+    <div class="modal-encabezado">
+      <h2 id="formTitulo">Nuevo terreno</h2>
+      <p class="nota-campo">Completa los datos del terreno. Los campos marcados con * son obligatorios.</p>
+    </div>
     <input type="hidden" id="formId">
-    <label for="fNombre">Nombre</label><input type="text" id="fNombre">
-    <div class="fila-2">
-      <div><label for="fCodigo">Código o lote</label><input type="text" id="fCodigo" placeholder="Lote 14"></div>
-      <div><label for="fEstado">Estado</label><select id="fEstado"></select></div>
-    </div>
-    <div class="fila-2">
-      <div><label for="fPrecio">Precio (UF)</label><input type="number" id="fPrecio" min="0" inputmode="numeric"></div>
-      <div><label for="fSuperficie">Superficie (m²)</label><input type="number" id="fSuperficie" min="1" inputmode="numeric"></div>
-    </div>
-    <label for="fUbicacion">Ubicación</label><input type="text" id="fUbicacion" placeholder="A 10 minutos de la ciudad">
-    <label for="fDescripcion">Descripción</label><textarea id="fDescripcion" rows="3"></textarea>
-    <label for="fCaracteristicas">Características (una por línea)</label><textarea id="fCaracteristicas" rows="4" placeholder="Rol propio&#10;Electricidad&#10;Agua potable"></textarea>
-    <label for="fNotas">Notas internas (no se ven en el sitio)</label><textarea id="fNotas" rows="2"></textarea>
-    <label for="formFotos">Fotos</label>
-    <p class="nota-campo">La primera es la portada. JPG, PNG, WEBP o GIF, hasta 3 MB cada una; se reducen automáticamente.</p>
-    <input type="file" id="formFotos" accept="image/jpeg,image/png,image/webp,image/gif" multiple>
-    <div class="fotos-form" id="fotosForm"></div>
+    <fieldset class="terreno-grupo">
+      <legend>Datos básicos</legend>
+      <div class="terreno-campos">
+        <div class="terreno-campo completo"><label for="fNombre">Nombre del terreno *</label><input type="text" id="fNombre" required></div>
+        <div class="terreno-campo"><label for="fCodigo">Código o lote</label><input type="text" id="fCodigo" placeholder="Lote 14"></div>
+        <div class="terreno-campo"><label for="fEstado">Estado</label><select id="fEstado"></select></div>
+      </div>
+    </fieldset>
+    <fieldset class="terreno-grupo">
+      <legend>Precio y superficie</legend>
+      <div class="terreno-campos">
+        <div class="terreno-campo"><label for="fPrecio">Precio (UF) *</label><input type="number" id="fPrecio" min="0" step="1" inputmode="numeric" required></div>
+        <div class="terreno-campo"><label for="fSuperficie">Superficie (m²) *</label><input type="number" id="fSuperficie" min="1" step="1" inputmode="numeric" required></div>
+      </div>
+    </fieldset>
+    <fieldset class="terreno-grupo">
+      <legend>Ubicación y descripción</legend>
+      <div class="terreno-campos">
+        <div class="terreno-campo completo"><label for="fUbicacion">Ubicación</label><input type="text" id="fUbicacion" placeholder="Ej.: a 10 minutos de la ciudad"></div>
+        <div class="terreno-campo completo"><label for="fDescripcion">Descripción</label><textarea id="fDescripcion" rows="3" placeholder="Describe el terreno y sus principales ventajas"></textarea></div>
+        <div class="terreno-campo completo"><label for="fCaracteristicas">Características (una por línea)</label><textarea id="fCaracteristicas" rows="4" placeholder="Rol propio&#10;Electricidad&#10;Agua potable"></textarea></div>
+      </div>
+    </fieldset>
+    <fieldset class="terreno-grupo">
+      <legend>Fotos</legend>
+      <div class="terreno-campo">
+        <label for="formFotos">Agregar fotos (puedes seleccionar varias)</label>
+        <input type="file" id="formFotos" accept="image/jpeg,image/png,image/webp,image/gif" multiple>
+        <p class="nota-campo">La primera foto es la portada. Usa “Hacer portada” para cambiar el orden. JPG, PNG, WEBP o GIF, hasta 3 MB cada una; se reducen automáticamente.</p>
+      </div>
+      <div class="fotos-form" id="fotosForm"></div>
+    </fieldset>
+    <fieldset class="terreno-grupo">
+      <legend>Notas internas</legend>
+      <div class="terreno-campo">
+        <label for="fNotas">Solo visibles para el equipo</label>
+        <textarea id="fNotas" rows="2" placeholder="Información interna sobre este terreno"></textarea>
+      </div>
+    </fieldset>
     <div id="mensajeForm"></div>
     <div class="modal-acciones">
       <button class="btn btn-linea" id="btnCancelarForm">Cancelar</button>
-      <button class="btn btn-oro" id="btnGuardarForm">Guardar</button>
+      <button class="btn btn-oro" id="btnGuardarForm">Crear terreno</button>
     </div>
   </div>
 </div>

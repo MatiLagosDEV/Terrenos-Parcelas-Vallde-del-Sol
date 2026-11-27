@@ -53,16 +53,23 @@ const { prepararImportacion, numero } = require('./js/importar.js');
 
   // Configuración
   assert.strictEqual((await Datos.config()).nombre_empresa, 'Parcelas Valle del Sol');
+  assert.strictEqual((await Datos.config()).whatsapp, '+56912345678');
+  assert.strictEqual((await Datos.config()).faq1_pregunta, '¿De qué tamaño son los terrenos?');
   await Datos.guardarConfig({ whatsapp: '56999999999' });
   assert.strictEqual((await Datos.config()).whatsapp, '56999999999');
+  await Datos.guardarConfig({ faq1_pregunta: '¿Se pueden editar las preguntas?' });
+  assert.strictEqual((await Datos.config()).faq1_pregunta, '¿Se pueden editar las preguntas?');
 
   // Login
   assert.strictEqual(await Datos.haySesion(), false);
+  assert.strictEqual(await Datos.esAdmin(), false);
   assert.strictEqual((await Datos.login('demo@demo.com', 'mala')).ok, false);
   assert.strictEqual((await Datos.login('demo@demo.com', 'demo123')).ok, true);
   assert.strictEqual(await Datos.haySesion(), true);
+  assert.strictEqual(await Datos.esAdmin(), true);
   await Datos.logout();
   assert.strictEqual(await Datos.haySesion(), false);
+  assert.strictEqual(await Datos.esAdmin(), false);
 
   // Importador
   assert.strictEqual(numero('10.000 UF'), 10000);

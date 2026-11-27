@@ -28,11 +28,16 @@ const ENLACES = [
   ['contacto.html', 'Contacto'],
 ];
 
-function headerHTML(cfg) {
+function headerHTML(cfg, mostrarConsultas) {
   const actual = location.pathname.split('/').pop() || 'index.html';
   const enlaces = ENLACES.map(([url, texto]) =>
     `<a href="${url}"${url === actual ? ' aria-current="page"' : ''}>${texto}</a>`).join('');
   const cta = '<a class="btn btn-oro btn-pequeno" href="terrenos.html">Ver terrenos</a>';
+  const consultas = mostrarConsultas ? `
+      <a class="nav-consultas" id="navConsultas" href="admin.html#mensajes" aria-label="Consultas">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
+        <span class="nav-consultas-cantidad" id="contadorNavConsultas">…</span>
+      </a>` : '';
   return `
   <header class="nav">
     <div class="envoltorio nav-fila">
@@ -45,8 +50,25 @@ function headerHTML(cfg) {
         <summary aria-label="Abrir menú">Menú</summary>
         <nav class="menu-panel">${enlaces}${cta}</nav>
       </details>
+      ${consultas}
     </div>
   </header>`;
+}
+
+async function actualizarContadorConsultas() {
+  const enlace = $('navConsultas');
+  if (!enlace) return;
+  const contador = $('contadorNavConsultas');
+  try {
+    const cantidad = (await Datos.mensajes()).length;
+    contador.textContent = String(cantidad);
+    enlace.setAttribute('aria-label', `${cantidad} consultas. Abrir panel de administración.`);
+    enlace.title = `${cantidad} consultas`;
+  } catch (error) {
+    contador.textContent = '!';
+    enlace.setAttribute('aria-label', 'No se pudo cargar el contador de consultas.');
+    console.error('No se pudo cargar el contador de consultas.', error);
+  }
 }
 
 function footerHTML(cfg) {
@@ -71,13 +93,15 @@ async function montarLayout() {
   const cfg = await Datos.config();
   window.CFG = cfg;
   const interna = document.body.dataset.interna === 'si';   // login y panel: sin header ni footer públicos
+  const mostrarConsultas = !interna && await Datos.haySesion() && await Datos.esAdmin();
 
   if (MODO_DEMO) {
     document.body.insertAdjacentHTML('afterbegin',
       '<div class="cinta-demo">Modo demostración: los datos se guardan solo en este navegador</div>');
   }
   if (!interna) {
-    document.body.insertAdjacentHTML('afterbegin', headerHTML(cfg));
+    document.body.insertAdjacentHTML('afterbegin', headerHTML(cfg, mostrarConsultas));
+    actualizarContadorConsultas();
     document.body.insertAdjacentHTML('beforeend', footerHTML(cfg));
     document.body.insertAdjacentHTML('beforeend',
       `<a class="wa-flotante" href="${esc(enlaceWA('Hola, quiero información sobre ' + cfg.nombre_empresa))}" target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp">${ICONO_WA}</a>`);

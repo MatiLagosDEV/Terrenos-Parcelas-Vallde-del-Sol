@@ -114,7 +114,7 @@ INSERT INTO configuracion (clave, valor) VALUES
   ('subtitulo',      'Propiedades'),
   ('anio',           '2026'),
   ('email_contacto', 'contacto@ejemplo.cl'),
-  ('whatsapp',       '56912345678'),
+  ('whatsapp',       '+56912345678'),
   ('telefono',       '+56 9 1234 5678'),
   ('ubicacion',      'Región del Biobío, Chile'),
   ('instagram',      ''),

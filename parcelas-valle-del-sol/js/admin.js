@@ -111,6 +111,7 @@ $('fotosForm').addEventListener('click', e => {
 
 function abrirForm(t) {
   $('formTitulo').textContent = t ? 'Editar terreno' : 'Nuevo terreno';
+  $('btnGuardarForm').textContent = t ? 'Guardar cambios' : 'Crear terreno';
   $('formId').value = t ? t.id : '';
   $('fNombre').value = t ? t.nombre : '';
   $('fCodigo').value = (t && t.codigo) || '';
@@ -166,7 +167,7 @@ $('btnGuardarForm').addEventListener('click', async () => {
     $('mensajeForm').innerHTML = `<div class="mensaje error">${esc(err.message || 'No se pudo guardar.')}</div>`;
     return;
   } finally {
-    boton.disabled = false; boton.textContent = 'Guardar';
+    boton.disabled = false; boton.textContent = id ? 'Guardar cambios' : 'Crear terreno';
   }
   $('overlayForm').classList.add('oculto');
   aviso(id ? 'Terreno actualizado.' : 'Terreno creado.');
@@ -289,27 +290,64 @@ const CAMPOS_CONFIG = {
   subtitulo:      ['Texto sobre el nombre (ej. Propiedades)', 'texto'],
   titulo_home:    ['Título de la portada', 'largo'],
   texto_home:     ['Texto de la portada', 'largo'],
-  whatsapp:       ['WhatsApp (con código de país, sin + ni espacios)', 'texto'],
+  faq1_pregunta:  ['FAQ 1 · Pregunta', 'texto'],
+  faq1_respuesta: ['FAQ 1 · Respuesta', 'largo'],
+  faq2_pregunta:  ['FAQ 2 · Pregunta', 'texto'],
+  faq2_respuesta: ['FAQ 2 · Respuesta', 'largo'],
+  faq3_pregunta:  ['FAQ 3 · Pregunta', 'texto'],
+  faq3_respuesta: ['FAQ 3 · Respuesta', 'largo'],
+  faq4_pregunta:  ['FAQ 4 · Pregunta', 'texto'],
+  faq4_respuesta: ['FAQ 4 · Respuesta', 'largo'],
+  faq5_pregunta:  ['FAQ 5 · Pregunta', 'texto'],
+  faq5_respuesta: ['FAQ 5 · Respuesta', 'largo'],
+  faq6_pregunta:  ['FAQ 6 · Pregunta', 'texto'],
+  faq6_respuesta: ['FAQ 6 · Respuesta', 'largo'],
   telefono:       ['Teléfono visible', 'texto'],
   email_contacto: ['Email de contacto', 'texto'],
   ubicacion:      ['Ubicación', 'texto'],
   valor_uf:       ['Valor de la UF en pesos (para el precio de referencia)', 'texto'],
-  instagram:      ['URL de Instagram (opcional)', 'texto'],
-  facebook:       ['URL de Facebook (opcional)', 'texto'],
+  whatsapp:       ['WhatsApp de Chile (+56 9 XXXX XXXX)', 'texto'],
   texto_footer:   ['Texto del pie de página', 'largo'],
   anio:           ['Año', 'texto'],
   legal:          ['Línea legal', 'texto'],
 };
 
+const GRUPOS_CONFIG = [
+  { titulo: 'Identidad del sitio', campos: ['nombre_empresa', 'subtitulo'] },
+  { titulo: 'Portada', campos: ['titulo_home', 'texto_home'] },
+  {
+    titulo: 'Preguntas frecuentes',
+    campos: [
+      'faq1_pregunta', 'faq1_respuesta',
+      'faq2_pregunta', 'faq2_respuesta',
+      'faq3_pregunta', 'faq3_respuesta',
+      'faq4_pregunta', 'faq4_respuesta',
+      'faq5_pregunta', 'faq5_respuesta',
+      'faq6_pregunta', 'faq6_respuesta',
+    ],
+  },
+  { titulo: 'Contacto y valores', campos: ['telefono', 'email_contacto', 'ubicacion', 'valor_uf'] },
+  { titulo: 'WhatsApp', campos: ['whatsapp'] },
+  { titulo: 'Pie de página', campos: ['texto_footer', 'anio', 'legal'] },
+];
+
 async function cargarConfig() {
   const cfg = await Datos.config();
-  $('formConfig').innerHTML = Object.keys(CAMPOS_CONFIG).map(clave => {
-    const [etiqueta, tipo] = CAMPOS_CONFIG[clave];
-    const id = `cfg_${clave}`;
-    const control = tipo === 'largo'
-      ? `<textarea id="${id}" data-clave="${clave}">${esc(cfg[clave] || '')}</textarea>`
-      : `<input type="text" id="${id}" data-clave="${clave}" value="${esc(cfg[clave] || '')}">`;
-    return `<label for="${id}">${etiqueta}</label>${control}`;
+  $('formConfig').innerHTML = GRUPOS_CONFIG.map(grupo => {
+    const campos = grupo.campos.map(clave => {
+      const [etiqueta, tipo] = CAMPOS_CONFIG[clave];
+      const id = `cfg_${clave}`;
+      const valor = clave === 'whatsapp' && cfg[clave]
+        ? `+${String(cfg[clave]).replace(/\D/g, '')}`
+        : cfg[clave] || '';
+      const control = tipo === 'largo'
+        ? `<textarea id="${id}" data-clave="${clave}">${esc(valor)}</textarea>`
+        : `<input type="text" id="${id}" data-clave="${clave}" value="${esc(valor)}">`;
+      return `<div class="config-campo${tipo === 'largo' ? ' config-campo-largo' : ''}">
+        <label for="${id}">${esc(etiqueta)}</label>${control}
+      </div>`;
+    }).join('');
+    return `<fieldset class="config-grupo"><legend>${esc(grupo.titulo)}</legend><div class="config-campos">${campos}</div></fieldset>`;
   }).join('') + '<button class="btn btn-oro" type="submit">Guardar configuración</button>';
 }
 
@@ -318,7 +356,13 @@ $('formConfig').addEventListener('submit', async e => {
   const campos = {};
   $('formConfig').querySelectorAll('[data-clave]').forEach(c => { campos[c.dataset.clave] = c.value.trim(); });
   campos.valor_uf = String(parseInt(String(campos.valor_uf).replace(/\D/g, ''), 10) || CONFIG_POR_DEFECTO.valor_uf);
-  campos.whatsapp = String(campos.whatsapp).replace(/\D/g, '');
+  const whatsappDigitos = String(campos.whatsapp || '').replace(/\D/g, '');
+  if (!/^569\d{8}$/.test(whatsappDigitos)) {
+    aviso('Ingresa un número chileno válido con formato +56 9 XXXX XXXX.', 'error');
+    $('cfg_whatsapp').focus();
+    return;
+  }
+  campos.whatsapp = `+${whatsappDigitos}`;
   try {
     await Datos.guardarConfig(campos);
     aviso('Configuración guardada. Recarga el sitio para verla.');
@@ -332,4 +376,5 @@ document.addEventListener('layout-listo', async () => {
   cargarTerrenos();
   cargarMensajes();
   cargarConfig();
+  if (location.hash === '#mensajes') document.querySelector('.tab[data-tab="mensajes"]').click();
 });

@@ -65,7 +65,7 @@ Para borrar los datos de prueba: F12 → Application → Local Storage → borra
 
 - **Terrenos:** crear, editar, borrar, cambiar el estado (disponible / reservado / vendido) desde la tabla, subir varias fotos (la primera es la portada), importar una planilla y exportar CSV.
 - **Consultas:** mensajes del formulario y consultas hechas desde cada terreno.
-- **Configuración:** nombre, textos de la portada, WhatsApp, teléfono, email, redes y valor de la UF.
+- **Configuración:** nombre, textos de la portada, preguntas y respuestas frecuentes, WhatsApp, teléfono, email y valor de la UF.
 
 Cada terreno tiene un enlace directo, por ejemplo `terrenos.html#lote-14`.
 

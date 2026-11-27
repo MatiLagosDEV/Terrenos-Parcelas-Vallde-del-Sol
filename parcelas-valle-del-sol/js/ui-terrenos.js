@@ -52,6 +52,7 @@ function montarModal() {
           <span class="contador" id="mtPos"></span>
         </div>
         <div class="miniaturas" id="mtMiniaturas"></div>
+        <div class="descripcion-galeria" id="mtDescripcion" hidden></div>
       </div>
       <div class="ficha" id="mtFicha"></div>
     </div>
@@ -59,6 +60,8 @@ function montarModal() {
   document.body.insertAdjacentHTML('beforeend', `
   <dialog class="visor-foto" id="mtVisor" aria-label="Foto del terreno en pantalla completa">
     <div class="visor-imagen" id="mtVisorImagen" role="img"></div>
+    <button class="visor-flecha visor-flecha-ant" id="mtVisorAnt" aria-label="Foto anterior">‹</button>
+    <button class="visor-flecha visor-flecha-sig" id="mtVisorSig" aria-label="Foto siguiente">›</button>
     <button class="visor-cerrar" id="mtVisorCerrar" aria-label="Cerrar foto">✕</button>
   </dialog>`);
   $('mtCerrar').onclick = cerrarTerreno;
@@ -69,6 +72,8 @@ function montarModal() {
   $('mtEscenario').addEventListener('click', e => {
     if (!e.target.closest('button')) abrirFotoPantallaCompleta();
   });
+  $('mtVisorAnt').onclick = () => mostrarFoto(posicion - 1);
+  $('mtVisorSig').onclick = () => mostrarFoto(posicion + 1);
   $('mtVisorCerrar').onclick = () => $('mtVisor').close();
   $('mtMiniaturas').addEventListener('click', e => { const b = e.target.closest('button'); if (b) mostrarFoto(+b.dataset.k); });
   $('mtEscenario').addEventListener('touchstart', e => { inicioToque = e.touches[0].clientX; }, { passive: true });
@@ -122,8 +127,14 @@ function abrirTerreno(t) {
     : (MODO_DEMO ? FOTOS_EJEMPLO.map(css => ({ css, ejemplo: true })) : [{ css: FOTOS_EJEMPLO[0], ejemplo: false }]);
   const varias = fotosActuales.length > 1;
   $('mtAnt').hidden = $('mtSig').hidden = $('mtMiniaturas').hidden = $('mtPos').hidden = !varias;
+  $('mtVisorAnt').hidden = $('mtVisorSig').hidden = !varias;
   $('mtMiniaturas').innerHTML = fotosActuales.map((f, k) =>
     `<button data-k="${k}" aria-label="Foto ${k + 1}" style="background:${f.css} center/cover"></button>`).join('');
+  const descripcion = String(t.descripcion || '').trim();
+  $('mtDescripcion').hidden = !descripcion;
+  $('mtDescripcion').innerHTML = descripcion
+    ? `<h4>Descripción</h4><p>${esc(descripcion)}</p>`
+    : '';
 
   const ha = t.superficie_m2 / 10000;
   const vendido = t.estado === 'vendido';
@@ -138,7 +149,6 @@ function abrirTerreno(t) {
       <div>Valor por ha<b>${formatoUF(t.precio_uf / ha)}</b></div>
       <div>Ubicación<b>${esc(t.ubicacion || '—')}</b></div>
     </div>
-    ${t.descripcion ? `<div><h4>Descripción</h4><p>${esc(t.descripcion)}</p></div>` : ''}
     ${(t.caracteristicas || []).length ? `<div><h4>Características</h4><ul class="checks">${t.caracteristicas.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div>` : ''}
     ${vendido
       ? '<p class="nota-vendido"><b>Este terreno ya fue vendido.</b> Consúltanos por otras opciones disponibles.</p><button class="btn btn-oro" id="mtOtros">Ver otros terrenos</button>'

@@ -9,7 +9,7 @@ const CONFIG_POR_DEFECTO = {
   subtitulo: 'Propiedades',
   anio: '2026',
   email_contacto: 'contacto@ejemplo.cl',
-  whatsapp: '56912345678',
+  whatsapp: '+56912345678',
   telefono: '+56 9 1234 5678',
   ubicacion: 'Región del Biobío, Chile',
   instagram: '',
@@ -19,6 +19,18 @@ const CONFIG_POR_DEFECTO = {
   texto_home: 'Parcelas con rol propio, camino ripiado, luz y agua, en un entorno natural a minutos de la ciudad.',
   texto_footer: 'Terrenos en el sur de Chile para vivir, producir o invertir.',
   legal: 'Propiedades Parcelas Valle del Sol. Todos los derechos reservados.',
+  faq1_pregunta: '¿De qué tamaño son los terrenos?',
+  faq1_respuesta: 'Van desde las 3 hasta las 6 hectáreas.',
+  faq2_pregunta: '¿Cuáles son los valores?',
+  faq2_respuesta: 'Parten desde las 6.000 UF hasta las 11.000 UF.',
+  faq3_pregunta: '¿Dónde están ubicados?',
+  faq3_respuesta: 'Escribe aquí la ubicación exacta y la distancia a la ciudad y al aeropuerto.',
+  faq4_pregunta: '¿Cuentan con luz y agua?',
+  faq4_respuesta: 'Sí. Describe aquí la red eléctrica y de agua disponible.',
+  faq5_pregunta: '¿Puedo comprar con más personas?',
+  faq5_respuesta: 'Sí, se puede comprar entre familiares, amigos o socios.',
+  faq6_pregunta: '¿Están listos para entrega?',
+  faq6_respuesta: 'Todos cuentan con rol propio y están listos para entrega.',
 };
 
 const ESTADOS = { disponible: 'Disponible', reservado: 'Reservado', vendido: 'Vendido' };
@@ -123,7 +135,7 @@ function crearDatosDemo() {
 
   return {
     modo: 'demo',
-    async config() { return leer().config; },
+    async config() { return Object.assign({}, CONFIG_POR_DEFECTO, leer().config || {}); },
     async guardarConfig(campos) { const d = leer(); Object.assign(d.config, campos); guardar(d); },
 
     async terrenos() { return leer().terrenos; },
@@ -158,6 +170,7 @@ function crearDatosDemo() {
     },
 
     async haySesion() { return leer().sesion === true; },
+    async esAdmin() { return leer().sesion === true; },
     async login(email, password) {
       if (email !== 'demo@demo.com' || password !== 'demo123') {
         return { ok: false, error: 'En modo demo usa demo@demo.com / demo123' };
@@ -184,7 +197,7 @@ function crearDatosSupabase() {
     async config() {
       try {
         const guardada = sessionStorage.getItem(CACHE_CONFIG);
-        if (guardada) return JSON.parse(guardada);
+        if (guardada) return Object.assign({}, CONFIG_POR_DEFECTO, JSON.parse(guardada));
       } catch (e) { /* sin sessionStorage: se pide siempre */ }
       const { data } = await sb.from('configuracion').select('clave, valor');
       const cfg = Object.assign({}, CONFIG_POR_DEFECTO);
@@ -233,6 +246,10 @@ function crearDatosSupabase() {
     async haySesion() {
       const { data } = await sb.auth.getSession();
       return !!data.session;
+    },
+    async esAdmin() {
+      const { data } = ok(await sb.rpc('es_admin'));
+      return data === true;
     },
     async login(email, password) {
       const { error } = await sb.auth.signInWithPassword({ email, password });
