@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#06143d">
+<title>Contacto · Parcelas Valle del Sol</title>
+<meta name="description" content="Escríbenos para recibir información de los terrenos.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<main>
+  <header class="cabecera-pagina">
+    <div class="envoltorio">
+      <h1>Contacto</h1>
+      <p>Cuéntanos qué buscas y te respondemos a la brevedad.</p>
+    </div>
+  </header>
+
+  <div class="envoltorio dos-cols">
+    <form class="formulario" id="formContacto">
+      <label for="nombre">Nombre</label>
+      <input type="text" id="nombre" autocomplete="name" required>
+      <label for="contacto">Email o teléfono</label>
+      <input type="text" id="contacto" autocomplete="email" required>
+      <label for="mensaje">Mensaje</label>
+      <textarea id="mensaje" rows="5" required></textarea>
+      <div id="mensajeContacto"></div>
+      <button class="btn btn-oro" type="submit">Enviar mensaje</button>
+    </form>
+    <aside class="datos-contacto">
+      <h2>Prefieres hablar directo</h2>
+      <p><a class="btn btn-linea" data-wa="" href="#">Escribir por WhatsApp</a></p>
+      <p><b>Email</b><br><span data-cfg="email_contacto"></span></p>
+      <p><b>Teléfono</b><br><span data-cfg="telefono"></span></p>
+      <p><b>Ubicación</b><br><span data-cfg="ubicacion"></span></p>
+    </aside>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
+<script src="js/config.js"></script>
+<script src="js/datos.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/contacto.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#06143d">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel · Parcelas Valle del Sol</title>
+<meta name="description" content="Panel de administración.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-interna="si">
+
+<main class="envoltorio admin">
+  <header class="admin-cabecera">
+    <div><h1>Panel de administración</h1><a href="index.html">Ver el sitio</a></div>
+    <button class="btn btn-linea btn-pequeno" id="btnLogout">Cerrar sesión</button>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab activa" data-tab="terrenos">Terrenos</button>
+    <button class="tab" data-tab="mensajes">Consultas<span id="contadorMensajes"></span></button>
+    <button class="tab" data-tab="config">Configuración</button>
+  </nav>
+
+  <div id="mensajeAdmin"></div>
+
+  <section class="panel" id="panel-terrenos">
+    <div class="controles">
+      <input type="search" id="buscadorAdmin" placeholder="Buscar por nombre o código…">
+      <select id="filtroEstadoAdmin">
+        <option value="">Todos los estados</option>
+        <option value="disponible">Disponible</option>
+        <option value="reservado">Reservado</option>
+        <option value="vendido">Vendido</option>
+      </select>
+      <button class="btn btn-oro btn-pequeno" id="btnNuevo">+ Nuevo terreno</button>
+      <button class="btn btn-linea btn-pequeno" id="btnImportar">Importar planilla</button>
+      <button class="btn btn-linea btn-pequeno" id="btnExportar">Exportar CSV</button>
+    </div>
+    <div class="tabla-wrap">
+      <table class="admin-tabla">
+        <thead><tr><th>Terreno</th><th>Precio</th><th>Superficie</th><th>Estado</th><th>Fotos</th><th>Acciones</th></tr></thead>
+        <tbody id="tablaBody"><tr><td colspan="6">Cargando…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel oculto" id="panel-mensajes">
+    <p class="nota-campo">Mensajes del formulario de contacto y consultas hechas desde cada terreno.</p>
+    <div id="listaMensajes" class="lista-simple"></div>
+  </section>
+
+  <section class="panel oculto" id="panel-config">
+    <p class="nota-campo">Estos valores alimentan la portada, el encabezado, el pie de página y los botones de WhatsApp.</p>
+    <form class="formulario" id="formConfig"></form>
+  </section>
+</main>
+
+<div class="overlay oculto" id="overlayForm">
+  <div class="modal">
+    <h2 id="formTitulo">Nuevo terreno</h2>
+    <input type="hidden" id="formId">
+    <label for="fNombre">Nombre</label><input type="text" id="fNombre">
+    <div class="fila-2">
+      <div><label for="fCodigo">Código o lote</label><input type="text" id="fCodigo" placeholder="Lote 14"></div>
+      <div><label for="fEstado">Estado</label><select id="fEstado"></select></div>
+    </div>
+    <div class="fila-2">
+      <div><label for="fPrecio">Precio (UF)</label><input type="number" id="fPrecio" min="0" inputmode="numeric"></div>
+      <div><label for="fSuperficie">Superficie (m²)</label><input type="number" id="fSuperficie" min="1" inputmode="numeric"></div>
+    </div>
+    <label for="fUbicacion">Ubicación</label><input type="text" id="fUbicacion" placeholder="A 10 minutos de la ciudad">
+    <label for="fDescripcion">Descripción</label><textarea id="fDescripcion" rows="3"></textarea>
+    <label for="fCaracteristicas">Características (una por línea)</label><textarea id="fCaracteristicas" rows="4" placeholder="Rol propio&#10;Electricidad&#10;Agua potable"></textarea>
+    <label for="fNotas">Notas internas (no se ven en el sitio)</label><textarea id="fNotas" rows="2"></textarea>
+    <label for="formFotos">Fotos</label>
+    <p class="nota-campo">La primera es la portada. JPG, PNG, WEBP o GIF, hasta 3 MB cada una; se reducen automáticamente.</p>
+    <input type="file" id="formFotos" accept="image/jpeg,image/png,image/webp,image/gif" multiple>
+    <div class="fotos-form" id="fotosForm"></div>
+    <div id="mensajeForm"></div>
+    <div class="modal-acciones">
+      <button class="btn btn-linea" id="btnCancelarForm">Cancelar</button>
+      <button class="btn btn-oro" id="btnGuardarForm">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay oculto" id="overlayImportar">
+  <div class="modal">
+    <h2>Importar planilla de terrenos</h2>
+    <p class="nota-campo">Archivo <b>.xlsx</b>, <b>.xls</b> o <b>.csv</b> con los títulos en la primera fila. Se leen: <b>Nombre</b>, <b>Código</b>, <b>Precio (UF)</b>, <b>Superficie (m² o ha)</b>, <b>Ubicación</b>, <b>Estado</b> y <b>Descripción</b>. Las columnas que sobren se ignoran.</p>
+    <label for="archivoImportar">Elige el archivo</label>
+    <input type="file" id="archivoImportar" accept=".xlsx,.xls,.csv">
+    <div id="resumenImportar"></div>
+    <div class="modal-acciones">
+      <button class="btn btn-linea" id="btnCancelarImportar">Cancelar</button>
+      <button class="btn btn-oro oculto" id="btnConfirmarImportar">Importar</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/datos.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/importar.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#06143d">
+<title>Terrenos en venta · Parcelas Valle del Sol</title>
+<meta name="description" content="Lista de terrenos disponibles, reservados y vendidos, con fotos y detalles.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<main>
+  <header class="cabecera-pagina">
+    <div class="envoltorio">
+      <h1>Terrenos</h1>
+      <p>Compara superficie, precio y valor por hectárea. Toca un terreno para ver sus fotos y detalles.</p>
+    </div>
+  </header>
+
+  <div class="envoltorio">
+    <div class="resumen" id="resumen"></div>
+    <div class="controles">
+      <input type="search" id="buscador" placeholder="Buscar por nombre, código o ubicación…" aria-label="Buscar">
+      <select id="filtroEstado" aria-label="Filtrar por estado">
+        <option value="">Todos los estados</option>
+        <option value="disponible">Disponible</option>
+        <option value="reservado">Reservado</option>
+        <option value="vendido">Vendido</option>
+      </select>
+      <select id="orden" aria-label="Ordenar">
+        <option value="recomendado">Disponibles primero</option>
+        <option value="precio-asc">Precio: menor a mayor</option>
+        <option value="precio-desc">Precio: mayor a menor</option>
+        <option value="sup-desc">Mayor superficie</option>
+        <option value="uf-ha">Menor valor por hectárea</option>
+      </select>
+    </div>
+    <div class="grid" id="grid"><p class="vacio">Cargando terrenos…</p></div>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
+<script src="js/config.js"></script>
+<script src="js/datos.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/ui-terrenos.js"></script>
+<script src="js/terrenos.js"></script>
+</body>
+</html>

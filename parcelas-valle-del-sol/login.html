@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#06143d">
+<meta name="robots" content="noindex, nofollow">
+<title>Acceso equipo · Parcelas Valle del Sol</title>
+<meta name="description" content="Acceso al panel de administración.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-interna="si">
+
+<main class="login-pagina">
+  <form class="login-box" id="formLogin">
+    <img src="img/logo.png" alt="Parcelas Valle del Sol" width="180" height="180">
+    <h1>Panel de administración</h1>
+    <div id="mensajeLogin"></div>
+    <label for="email">Email</label>
+    <input type="email" id="email" autocomplete="email" required>
+    <label for="password">Contraseña</label>
+    <input type="password" id="password" autocomplete="current-password" required>
+    <button class="btn btn-oro" type="submit">Ingresar</button>
+    <p id="pistaDemo" class="oculto pista-demo">Modo demo: <b>demo@demo.com</b> / <b>demo123</b></p>
+    <p class="volver"><a href="index.html">← Volver al sitio</a></p>
+  </form>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
+<script src="js/config.js"></script>
+<script src="js/datos.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>
